@@ -41,11 +41,10 @@ export AIRFLOW__CORE__EXECUTOR=SequentialExecutor
 export PYTHONPATH="$(pwd)"
 airflow db migrate
 airflow dags backfill week4_M2026201182 -s 2026-11-01 -e 2026-11-07
-airflow dags list-runs -d week4_M2026201182
 airflow standalone
 ~~~
 
-Airflow UI: http://localhost:8080 . Quraşdırma şifrəsi terminalda göstərilir; onu repozitoriyaya yükləməyin.
+Airflow UI: http://localhost:8080 . Quraşdırma şifrəsi terminalda göstərilir; onu repozitoriyaya yükləməyin. Scheduler DAG-ı metadata bazasına qeyd etdikdən sonra UI-da run siyahısını açın və ya ayrıca terminalda `airflow dags list-runs -d week4_M2026201182` icra edin. GitHub Actions-da scheduler olmadan backfill statusları birbaşa DagRun metadata-sından yoxlanılır.
 
 ## Müdafiədə nə izah etmək lazımdır?
 
