@@ -1,10 +1,45 @@
-# Həftə 4 — İcra hesabatı (icra gözlənilir)
+# Həftə 4 — İcra hesabatı
+**Tələbə:** Zinyət Əliyeva | **ID:** M2026201182
+## Mənbə
+Aşağıdakı göstəricilər [logs/pipeline.log](logs/pipeline.log) və SQLite Gold cədvəlindən avtomatik hesablanıb. API xətaları təsadüfi olduğundan təkrar icrada dəyişə bilər.
+- Şəhər: Naxçıvan
+- Cəmi pipeline HTTP sorğu cəhdi: 76
+- HTTP 200: 63
+- HTTP 429: 3
+- HTTP 503: 10
+- Şəbəkə/timeout xətası: 0
+- Təkrar cəhd: 13
+- Ən uzun planlaşdırılmış gözləmə: 2.000 saniyə
+- Gold sətirləri: 35
+- Həddi ən çox aşan sensor: S95-4, tarix: 2026-11-07, PM2.5 > 35: 11 saat.
+## Günlər üzrə Gold
+| Tarix | Sensor sayı |
+|---|---:|
+| 2026-11-01 | 5 |
+| 2026-11-02 | 5 |
+| 2026-11-03 | 5 |
+| 2026-11-04 | 5 |
+| 2026-11-05 | 5 |
+| 2026-11-06 | 5 |
+| 2026-11-07 | 5 |
+## Səhifələmə sübutu
+Son uğurlu extract qeydi:
 
-**Tələbə:** Zinyət Əliyeva
-**ID:** M2026201182
+~~~text
+2026-12-17 10:17:46,989 INFO event=extract student_id=M2026201182 date=2026-11-03 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+~~~
+## İdempotentlik sübutu
 
-Bu fayl ilkin hesabat şablonudur. Sınaq uğurla icra olunandan sonra `python -m src.report` real `logs/pipeline.log` və Gold SQLite cədvəlindən hesabatı burada yaradacaq.
+~~~text
+2026-12-17 10:17:46,993 INFO event=idempotence date=2026-11-03 count_first=35 count_second=35 pass=True
+~~~
+## Airflow və ekran sübutu
+Airflow run statuslarını və qrafı ayrıca yoxlamaq lazımdır. Bu hesabat yalnız yuxarıdakı log və SQLite məlumatını təsdiqləyir.
 
-Toplanacaq göstəricilər: sorğu sayı, HTTP 429 və 503, retry sayı, ən uzun gözləmə, günlər üzrə Gold sayı, PM2.5 > 35 həddi ən çox aşılan sensor və həmin tarix.
+## İcranın mənbəyi və API kəşfi
+Bu log və hesabat GitHub Actions-da faktiki icra olunan [pipeline yoxlamasından](https://github.com/ZinyetAliyeva/de-w4-M2026201182/actions/runs/50029683328/job/154223909687) götürülüb; tələbənin şəxsi kompüterində çəkilmiş terminal ekranı deyil.
 
-Hələ faktiki icra göstəriciləri və ekran görüntüləri yoxdur. Saxta loglar və rəqəmlər əlavə edilməyib.
+Gündə 5 × 24 = 120 oxunuş var. per_page=20: altı dolu data səhifəsi, yeddinci boş sonlandırıcı sorğu. Statuslar: HTTP 200, 429, 503.
+
+- curl -i ilə cavabın statusunu və başlıqlarını gördük; statusa görə retry qərarının niyə verildiyini aydınlaşdırır.
+- Təqdim olunan mock API mənbəyini oxuduq: ID şəhər, sensorlar və məlumatı müəyyənləşdirir, xətalar isə random yaranır. Retry-After 429 üçün minimum iki saniyədir.
