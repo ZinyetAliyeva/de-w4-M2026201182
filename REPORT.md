@@ -34,7 +34,7 @@ Son uğurlu extract qeydi:
 2026-12-17 10:17:46,993 INFO event=idempotence date=2026-11-03 count_first=35 count_second=35 pass=True
 ~~~
 ## Airflow və ekran sübutu
-Airflow run statuslarını və qrafı ayrıca yoxlamaq lazımdır. Bu hesabat yalnız yuxarıdakı log və SQLite məlumatını təsdiqləyir.
+2026-11-01 – 2026-11-07 üçün Airflow backfill faktiki olaraq icra edilib. [Airflow icra logu](logs/airflow_backfill.log) hər 7 DAG run-ın success olduğunu, 21 task-ın uğurlu və 0 task-ın uğursuz olduğunu göstərir. İlk CI işində son `airflow dags list-runs` yoxlama əmri metadata dag cədvəlində qeyd olmadığına görə uğursuz oldu; DAG backfill-in özü uğurla tamamlanıb. Yoxlama əmri metadata cədvəlindən birbaşa status oxuyacaq formada düzəldilib. Ekran görüntülərinin şəxsi kompüterdə alınması hələ tələb olunur.
 
 ## İcranın mənbəyi və API kəşfi
 Bu log və hesabat GitHub Actions-da faktiki icra olunan [pipeline yoxlamasından](https://github.com/ZinyetAliyeva/de-w4-M2026201182/actions/runs/50029683328/job/154223909687) götürülüb; tələbənin şəxsi kompüterində çəkilmiş terminal ekranı deyil.
