@@ -43,3 +43,6 @@ Gündə 5 × 24 = 120 oxunuş var. per_page=20: altı dolu data səhifəsi, yedd
 
 - curl -i ilə cavabın statusunu və başlıqlarını gördük; statusa görə retry qərarının niyə verildiyini aydınlaşdırır.
 - Təqdim olunan mock API mənbəyini oxuduq: ID şəhər, sensorlar və məlumatı müəyyənləşdirir, xətalar isə random yaranır. Retry-After 429 üçün minimum iki saniyədir.
+
+## Yekun CI təsdiqi
+[İkinci GitHub Actions yoxlaması](https://github.com/ZinyetAliyeva/de-w4-M2026201182/actions/runs/50030226627) uğurla tamamlandı: pipeline job — success; airflow job — success; 7/7 backfill run və 21/21 task uğurlu. Sorğu/retry göstəriciləri yuxarıdakı ilkin pipeline loguna aiddir; təsadüfi API xətaları ikinci icrada dəyişə bilər.
