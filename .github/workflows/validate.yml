@@ -1,0 +1,100 @@
+name: Week 4 validation
+on:
+  push:
+    paths:
+      - '.github/workflows/validate.yml'
+      - 'mock_api_w4.py'
+      - 'src/**'
+      - 'dags/**'
+      - 'requirements.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Start personalized API and run pipeline
+        shell: bash
+        run: |
+          set -euo pipefail
+          whoami
+          date -Iseconds
+          echo "ID=M2026201182 (numeric API seed=2026201182)"
+          python -u mock_api_w4.py 2026201182 > api.log 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+          sleep 2
+          cat api.log
+          curl --retry 5 --retry-delay 2 --max-time 10 -i "http://localhost:8000/v1/readings?date=2026-11-03&page=1&per_page=20"
+          python -m src.pipeline backfill 2026-11-01 2026-11-07
+          python -m src.pipeline prove 2026-11-03
+          python -m src.report
+          python -c "from src.load import counts; assert counts() == 35, counts()"
+          echo "=== PIPELINE LOG START ==="
+          cat logs/pipeline.log
+          echo "=== PIPELINE LOG END ==="
+          echo "=== REPORT START ==="
+          cat REPORT.md
+          echo "=== REPORT END ==="
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pipeline-evidence
+          path: |
+            logs/pipeline.log
+            REPORT.md
+            api.log
+            gold/warehouse.sqlite3
+  airflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Airflow and pipeline dependencies
+        run: |
+          python -m pip install "apache-airflow==2.10.5" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt"
+          python -m pip install -r requirements.txt
+      - name: Backfill seven DAG runs
+        shell: bash
+        run: |
+          set -euo pipefail
+          export AIRFLOW_HOME="$RUNNER_TEMP/airflow"
+          export AIRFLOW__CORE__DAGS_FOLDER="$GITHUB_WORKSPACE/dags"
+          export AIRFLOW__CORE__LOAD_EXAMPLES=False
+          export AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          python -u mock_api_w4.py 2026201182 > api.log 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+          sleep 2
+          cat api.log
+          whoami
+          date -Iseconds
+          echo "ID=M2026201182"
+          airflow db migrate
+          airflow dags list-import-errors
+          airflow dags backfill week4_M2026201182 -s 2026-11-01 -e 2026-11-07
+          airflow dags list-runs -d week4_M2026201182 --output json > airflow-runs.json
+          cat airflow-runs.json
+          python -c "import json; x=json.load(open('airflow-runs.json')); assert sum(r['state']=='success' for r in x)==7, x"
+          python -c "from src.load import counts; assert counts()==35"
+          airflow tasks list week4_M2026201182 --tree
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: airflow-evidence
+          path: |
+            airflow-runs.json
+            logs/pipeline.log
+            api.log
+            gold/warehouse.sqlite3
