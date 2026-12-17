@@ -24,6 +24,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          rm -f logs/pipeline.log
           whoami
           date -Iseconds
           echo "ID=M2026201182 (numeric API seed=2026201182)"
@@ -68,6 +69,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          rm -f logs/pipeline.log
           export AIRFLOW_HOME="$RUNNER_TEMP/airflow"
           export AIRFLOW__CORE__DAGS_FOLDER="$GITHUB_WORKSPACE/dags"
           export AIRFLOW__CORE__LOAD_EXAMPLES=False
@@ -84,9 +86,18 @@ jobs:
           airflow db migrate
           airflow dags list-import-errors
           airflow dags backfill week4_M2026201182 -s 2026-11-01 -e 2026-11-07
-          airflow dags list-runs -d week4_M2026201182 --output json > airflow-runs.json
-          cat airflow-runs.json
-          python -c "import json; x=json.load(open('airflow-runs.json')); assert sum(r['state']=='success' for r in x)==7, x"
+          python - <<'PY'
+          import json
+          from airflow.models.dagrun import DagRun
+          from airflow.utils.session import create_session
+          with create_session() as session:
+              runs = session.query(DagRun).filter(DagRun.dag_id == "week4_M2026201182").order_by(DagRun.execution_date).all()
+              result = [{"execution_date": str(r.execution_date), "run_id": r.run_id, "state": r.state} for r in runs]
+          print(json.dumps(result, indent=2))
+          with open("airflow-runs.json", "w") as f:
+              json.dump(result, f, indent=2)
+          assert len(result) == 7 and all(r["state"] == "success" for r in result), result
+          PY
           python -c "from src.load import counts; assert counts()==35"
           airflow tasks list week4_M2026201182 --tree
       - uses: actions/upload-artifact@v4
