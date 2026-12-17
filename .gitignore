@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+airflow/
+.airflow/
+bronze/
+silver/
+gold/
+api.log
+airflow-runs.json
+*.tmp
+!logs/pipeline.log
