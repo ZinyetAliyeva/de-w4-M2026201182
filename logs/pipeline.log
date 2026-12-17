@@ -1,0 +1,135 @@
+2026-12-17 10:17:36,818 INFO event=run_start student_id=M2026201182 date=2026-11-01
+2026-12-17 10:17:36,823 INFO event=request date=2026-11-01 page=1 attempt=1 status=200
+2026-12-17 10:17:36,825 INFO event=request date=2026-11-01 page=2 attempt=1 status=200
+2026-12-17 10:17:36,828 INFO event=request date=2026-11-01 page=3 attempt=1 status=200
+2026-12-17 10:17:36,831 INFO event=request date=2026-11-01 page=4 attempt=1 status=200
+2026-12-17 10:17:36,833 INFO event=request date=2026-11-01 page=5 attempt=1 status=200
+2026-12-17 10:17:36,836 INFO event=request date=2026-11-01 page=6 attempt=1 status=200
+2026-12-17 10:17:36,839 INFO event=request date=2026-11-01 page=7 attempt=1 status=503
+2026-12-17 10:17:36,839 INFO event=retry date=2026-11-01 page=7 status=503 wait_seconds=0.292
+2026-12-17 10:17:37,133 INFO event=request date=2026-11-01 page=7 attempt=2 status=200
+2026-12-17 10:17:37,134 INFO event=extract student_id=M2026201182 date=2026-11-01 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+2026-12-17 10:17:37,136 INFO event=transform date=2026-11-01 silver_rows=120 gold_rows=5
+2026-12-17 10:17:37,214 INFO event=load date=2026-11-01 upserts=5 total_before=0 total_after=5
+2026-12-17 10:17:37,214 INFO event=run_success date=2026-11-01 total_rows=5
+2026-12-17 10:17:37,214 INFO event=run_start student_id=M2026201182 date=2026-11-02
+2026-12-17 10:17:37,217 INFO event=request date=2026-11-02 page=1 attempt=1 status=200
+2026-12-17 10:17:37,219 INFO event=request date=2026-11-02 page=2 attempt=1 status=200
+2026-12-17 10:17:37,220 INFO event=request date=2026-11-02 page=3 attempt=1 status=503
+2026-12-17 10:17:37,221 INFO event=retry date=2026-11-02 page=3 status=503 wait_seconds=0.599
+2026-12-17 10:17:37,822 INFO event=request date=2026-11-02 page=3 attempt=2 status=200
+2026-12-17 10:17:37,824 INFO event=request date=2026-11-02 page=4 attempt=1 status=200
+2026-12-17 10:17:37,826 INFO event=request date=2026-11-02 page=5 attempt=1 status=200
+2026-12-17 10:17:37,828 INFO event=request date=2026-11-02 page=6 attempt=1 status=200
+2026-12-17 10:17:37,830 INFO event=request date=2026-11-02 page=7 attempt=1 status=200
+2026-12-17 10:17:37,830 INFO event=extract student_id=M2026201182 date=2026-11-02 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+2026-12-17 10:17:37,832 INFO event=transform date=2026-11-02 silver_rows=120 gold_rows=5
+2026-12-17 10:17:37,835 INFO event=load date=2026-11-02 upserts=5 total_before=5 total_after=10
+2026-12-17 10:17:37,835 INFO event=run_success date=2026-11-02 total_rows=10
+2026-12-17 10:17:37,835 INFO event=run_start student_id=M2026201182 date=2026-11-03
+2026-12-17 10:17:37,838 INFO event=request date=2026-11-03 page=1 attempt=1 status=200
+2026-12-17 10:17:37,839 INFO event=request date=2026-11-03 page=2 attempt=1 status=200
+2026-12-17 10:17:37,841 INFO event=request date=2026-11-03 page=3 attempt=1 status=200
+2026-12-17 10:17:37,844 INFO event=request date=2026-11-03 page=4 attempt=1 status=200
+2026-12-17 10:17:37,846 INFO event=request date=2026-11-03 page=5 attempt=1 status=200
+2026-12-17 10:17:37,848 INFO event=request date=2026-11-03 page=6 attempt=1 status=200
+2026-12-17 10:17:37,850 INFO event=request date=2026-11-03 page=7 attempt=1 status=200
+2026-12-17 10:17:37,850 INFO event=extract student_id=M2026201182 date=2026-11-03 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+2026-12-17 10:17:37,852 INFO event=transform date=2026-11-03 silver_rows=120 gold_rows=5
+2026-12-17 10:17:37,854 INFO event=load date=2026-11-03 upserts=5 total_before=10 total_after=15
+2026-12-17 10:17:37,854 INFO event=run_success date=2026-11-03 total_rows=15
+2026-12-17 10:17:37,855 INFO event=run_start student_id=M2026201182 date=2026-11-04
+2026-12-17 10:17:37,856 INFO event=request date=2026-11-04 page=1 attempt=1 status=200
+2026-12-17 10:17:37,858 INFO event=request date=2026-11-04 page=2 attempt=1 status=200
+2026-12-17 10:17:37,860 INFO event=request date=2026-11-04 page=3 attempt=1 status=200
+2026-12-17 10:17:37,862 INFO event=request date=2026-11-04 page=4 attempt=1 status=200
+2026-12-17 10:17:37,863 INFO event=request date=2026-11-04 page=5 attempt=1 status=503
+2026-12-17 10:17:37,863 INFO event=retry date=2026-11-04 page=5 status=503 wait_seconds=0.205
+2026-12-17 10:17:38,071 INFO event=request date=2026-11-04 page=5 attempt=2 status=200
+2026-12-17 10:17:38,073 INFO event=request date=2026-11-04 page=6 attempt=1 status=503
+2026-12-17 10:17:38,073 INFO event=retry date=2026-11-04 page=6 status=503 wait_seconds=0.301
+2026-12-17 10:17:38,377 INFO event=request date=2026-11-04 page=6 attempt=2 status=200
+2026-12-17 10:17:38,379 INFO event=request date=2026-11-04 page=7 attempt=1 status=200
+2026-12-17 10:17:38,379 INFO event=extract student_id=M2026201182 date=2026-11-04 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+2026-12-17 10:17:38,381 INFO event=transform date=2026-11-04 silver_rows=120 gold_rows=5
+2026-12-17 10:17:38,384 INFO event=load date=2026-11-04 upserts=5 total_before=15 total_after=20
+2026-12-17 10:17:38,384 INFO event=run_success date=2026-11-04 total_rows=20
+2026-12-17 10:17:38,384 INFO event=run_start student_id=M2026201182 date=2026-11-05
+2026-12-17 10:17:38,386 INFO event=request date=2026-11-05 page=1 attempt=1 status=200
+2026-12-17 10:17:38,388 INFO event=request date=2026-11-05 page=2 attempt=1 status=503
+2026-12-17 10:17:38,388 INFO event=retry date=2026-11-05 page=2 status=503 wait_seconds=0.052
+2026-12-17 10:17:38,442 INFO event=request date=2026-11-05 page=2 attempt=2 status=200
+2026-12-17 10:17:38,444 INFO event=request date=2026-11-05 page=3 attempt=1 status=200
+2026-12-17 10:17:38,445 INFO event=request date=2026-11-05 page=4 attempt=1 status=200
+2026-12-17 10:17:38,447 INFO event=request date=2026-11-05 page=5 attempt=1 status=200
+2026-12-17 10:17:38,449 INFO event=request date=2026-11-05 page=6 attempt=1 status=503
+2026-12-17 10:17:38,449 INFO event=retry date=2026-11-05 page=6 status=503 wait_seconds=0.460
+2026-12-17 10:17:38,911 INFO event=request date=2026-11-05 page=6 attempt=2 status=200
+2026-12-17 10:17:38,913 INFO event=request date=2026-11-05 page=7 attempt=1 status=200
+2026-12-17 10:17:38,914 INFO event=extract student_id=M2026201182 date=2026-11-05 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+2026-12-17 10:17:38,916 INFO event=transform date=2026-11-05 silver_rows=120 gold_rows=5
+2026-12-17 10:17:38,920 INFO event=load date=2026-11-05 upserts=5 total_before=20 total_after=25
+2026-12-17 10:17:38,920 INFO event=run_success date=2026-11-05 total_rows=25
+2026-12-17 10:17:38,920 INFO event=run_start student_id=M2026201182 date=2026-11-06
+2026-12-17 10:17:38,921 INFO event=request date=2026-11-06 page=1 attempt=1 status=429
+2026-12-17 10:17:38,922 INFO event=retry date=2026-11-06 page=1 status=429 wait_seconds=2.000
+2026-12-17 10:17:40,923 INFO event=request date=2026-11-06 page=1 attempt=2 status=429
+2026-12-17 10:17:40,924 INFO event=retry date=2026-11-06 page=1 status=429 wait_seconds=2.000
+2026-12-17 10:17:42,926 INFO event=request date=2026-11-06 page=1 attempt=3 status=200
+2026-12-17 10:17:42,928 INFO event=request date=2026-11-06 page=2 attempt=1 status=200
+2026-12-17 10:17:42,930 INFO event=request date=2026-11-06 page=3 attempt=1 status=200
+2026-12-17 10:17:42,932 INFO event=request date=2026-11-06 page=4 attempt=1 status=200
+2026-12-17 10:17:42,933 INFO event=request date=2026-11-06 page=5 attempt=1 status=200
+2026-12-17 10:17:42,935 INFO event=request date=2026-11-06 page=6 attempt=1 status=200
+2026-12-17 10:17:42,937 INFO event=request date=2026-11-06 page=7 attempt=1 status=429
+2026-12-17 10:17:42,937 INFO event=retry date=2026-11-06 page=7 status=429 wait_seconds=2.000
+2026-12-17 10:17:44,939 INFO event=request date=2026-11-06 page=7 attempt=2 status=200
+2026-12-17 10:17:44,940 INFO event=extract student_id=M2026201182 date=2026-11-06 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+2026-12-17 10:17:44,941 INFO event=transform date=2026-11-06 silver_rows=120 gold_rows=5
+2026-12-17 10:17:44,944 INFO event=load date=2026-11-06 upserts=5 total_before=25 total_after=30
+2026-12-17 10:17:44,944 INFO event=run_success date=2026-11-06 total_rows=30
+2026-12-17 10:17:44,945 INFO event=run_start student_id=M2026201182 date=2026-11-07
+2026-12-17 10:17:44,947 INFO event=request date=2026-11-07 page=1 attempt=1 status=200
+2026-12-17 10:17:44,949 INFO event=request date=2026-11-07 page=2 attempt=1 status=200
+2026-12-17 10:17:44,950 INFO event=request date=2026-11-07 page=3 attempt=1 status=200
+2026-12-17 10:17:44,952 INFO event=request date=2026-11-07 page=4 attempt=1 status=503
+2026-12-17 10:17:44,952 INFO event=retry date=2026-11-07 page=4 status=503 wait_seconds=0.795
+2026-12-17 10:17:45,749 INFO event=request date=2026-11-07 page=4 attempt=2 status=200
+2026-12-17 10:17:45,751 INFO event=request date=2026-11-07 page=5 attempt=1 status=200
+2026-12-17 10:17:45,753 INFO event=request date=2026-11-07 page=6 attempt=1 status=200
+2026-12-17 10:17:45,755 INFO event=request date=2026-11-07 page=7 attempt=1 status=200
+2026-12-17 10:17:45,755 INFO event=extract student_id=M2026201182 date=2026-11-07 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+2026-12-17 10:17:45,757 INFO event=transform date=2026-11-07 silver_rows=120 gold_rows=5
+2026-12-17 10:17:45,760 INFO event=load date=2026-11-07 upserts=5 total_before=30 total_after=35
+2026-12-17 10:17:45,760 INFO event=run_success date=2026-11-07 total_rows=35
+2026-12-17 10:17:45,906 INFO event=run_start student_id=M2026201182 date=2026-11-03
+2026-12-17 10:17:45,909 INFO event=request date=2026-11-03 page=1 attempt=1 status=200
+2026-12-17 10:17:45,911 INFO event=request date=2026-11-03 page=2 attempt=1 status=200
+2026-12-17 10:17:45,913 INFO event=request date=2026-11-03 page=3 attempt=1 status=503
+2026-12-17 10:17:45,913 INFO event=retry date=2026-11-03 page=3 status=503 wait_seconds=0.528
+2026-12-17 10:17:46,444 INFO event=request date=2026-11-03 page=3 attempt=2 status=200
+2026-12-17 10:17:46,446 INFO event=request date=2026-11-03 page=4 attempt=1 status=200
+2026-12-17 10:17:46,448 INFO event=request date=2026-11-03 page=5 attempt=1 status=200
+2026-12-17 10:17:46,450 INFO event=request date=2026-11-03 page=6 attempt=1 status=503
+2026-12-17 10:17:46,450 INFO event=retry date=2026-11-03 page=6 status=503 wait_seconds=0.456
+2026-12-17 10:17:46,909 INFO event=request date=2026-11-03 page=6 attempt=2 status=200
+2026-12-17 10:17:46,911 INFO event=request date=2026-11-03 page=7 attempt=1 status=200
+2026-12-17 10:17:46,912 INFO event=extract student_id=M2026201182 date=2026-11-03 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+2026-12-17 10:17:46,914 INFO event=transform date=2026-11-03 silver_rows=120 gold_rows=5
+2026-12-17 10:17:46,946 INFO event=load date=2026-11-03 upserts=5 total_before=35 total_after=35
+2026-12-17 10:17:46,946 INFO event=run_success date=2026-11-03 total_rows=35
+2026-12-17 10:17:46,946 INFO event=run_start student_id=M2026201182 date=2026-11-03
+2026-12-17 10:17:46,948 INFO event=request date=2026-11-03 page=1 attempt=1 status=503
+2026-12-17 10:17:46,948 INFO event=retry date=2026-11-03 page=1 status=503 wait_seconds=0.027
+2026-12-17 10:17:46,977 INFO event=request date=2026-11-03 page=1 attempt=2 status=200
+2026-12-17 10:17:46,979 INFO event=request date=2026-11-03 page=2 attempt=1 status=200
+2026-12-17 10:17:46,981 INFO event=request date=2026-11-03 page=3 attempt=1 status=200
+2026-12-17 10:17:46,982 INFO event=request date=2026-11-03 page=4 attempt=1 status=200
+2026-12-17 10:17:46,984 INFO event=request date=2026-11-03 page=5 attempt=1 status=200
+2026-12-17 10:17:46,986 INFO event=request date=2026-11-03 page=6 attempt=1 status=200
+2026-12-17 10:17:46,987 INFO event=request date=2026-11-03 page=7 attempt=1 status=200
+2026-12-17 10:17:46,989 INFO event=extract student_id=M2026201182 date=2026-11-03 city=Naxçıvan rows=120 data_pages=6 successful_pages=7
+2026-12-17 10:17:46,991 INFO event=transform date=2026-11-03 silver_rows=120 gold_rows=5
+2026-12-17 10:17:46,993 INFO event=load date=2026-11-03 upserts=5 total_before=35 total_after=35
+2026-12-17 10:17:46,993 INFO event=run_success date=2026-11-03 total_rows=35
+2026-12-17 10:17:46,993 INFO event=idempotence date=2026-11-03 count_first=35 count_second=35 pass=True
